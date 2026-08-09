@@ -108,6 +108,7 @@
       hashedPassword = "$6$vDbOlJcxVKfs.De7$4RFNFrzqAnrDZs.isCuEaU2Bs4aHuKi6V24N02omZgs7.EIGtntNyJTVK.OFrwFMdGVGPy15rtuC4Rr8wxtW9/";
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXW6vsDRgI/AiOdGnQOTyiz1uLFL0o66u0Ahcw9VWyd luis@quinones.pro"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMNOYm8dmSXKjgaBQDWCnSvcsGyiJILX3Vwejmkm150+"
       ];
     };
   };

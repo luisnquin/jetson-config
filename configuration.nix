@@ -61,12 +61,23 @@
 
   i18n.defaultLocale = "en_US.UTF-8";
 
+  # the flake is the sole authority on credentials: /etc/shadow is rewritten on
+  # every activation, so any install from this repo yields the same login and a
+  # local passwd cannot silently diverge from it
+  users.mutableUsers = false;
+
   users.users = {
     luisnquin = {
       isNormalUser = true;
-      extraGroups = ["wheel" "video" "wheel"];
+      extraGroups = ["wheel" "video"];
       shell = pkgs.zsh;
-      initialHashedPassword = "$6$w7DRQhmRQYAWrNLA$bfPYYbuJjVO80Del1dRKa.8vfE1ceHUDRvfXpOHy3XbyeJouBe2ZXJA6wUhw8BYaJ0ZPbtnFo1pI9r84tk2481";
+      # hashedPassword is reasserted on each activation; initialHashedPassword
+      # applies only when the account is first created, which is what made an
+      # unknown hash unrecoverable without editing the kernel command line
+      hashedPassword = "$6$vDbOlJcxVKfs.De7$4RFNFrzqAnrDZs.isCuEaU2Bs4aHuKi6V24N02omZgs7.EIGtntNyJTVK.OFrwFMdGVGPy15rtuC4Rr8wxtW9/";
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXW6vsDRgI/AiOdGnQOTyiz1uLFL0o66u0Ahcw9VWyd luis@quinones.pro"
+      ];
     };
   };
 
@@ -90,6 +101,14 @@
     xkb.layout = "latam";
   };
 
+  services.displayManager = {
+    autoLogin = {
+      enable = true;
+      user = "luisnquin";
+    };
+    defaultSession = "none+i3";
+  };
+
   programs.i3lock.enable = true;
 
   security = {
@@ -104,14 +123,9 @@
     };
   };
 
+  # greetd used to claim tty1 and displace this autologin, leaving a password
+  # prompt as the only way in; lightdm sits on tty7, so tty1..6 stay passwordless
   services.getty.autologinUser = "luisnquin";
-
-  services.greetd = {
-    enable = true;
-    settings.default_session = {
-      command = ''${pkgs.greetd}/bin/agreety --cmd ${pkgs.lib.getExe pkgs.i3}'';
-    };
-  };
 
   environment = {
     systemPackages = [

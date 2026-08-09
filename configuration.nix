@@ -134,6 +134,15 @@
     };
 
     xkb.layout = "latam";
+
+    # dpms defaults to cutting the output after 10 idle minutes, which on a board
+    # that is mostly headless is indistinguishable from the display being broken
+    serverFlagsSection = ''
+      Option "BlankTime" "0"
+      Option "StandbyTime" "0"
+      Option "SuspendTime" "0"
+      Option "OffTime" "0"
+    '';
   };
 
   services.displayManager = {

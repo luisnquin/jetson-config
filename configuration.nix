@@ -119,6 +119,10 @@
 
     windowManager.i3 = {
       enable = true;
+      # without a config i3 starts i3-config-wizard, which waits for a keypress
+      # and leaves the screen blank until it gets one; the board has no console
+      # on hdmi to notice that from
+      configFile = ./i3/config;
       extraPackages = with pkgs; [
         dmenu
         i3status

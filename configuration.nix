@@ -45,7 +45,25 @@
 
   # the installer iso carried sshd, the installed system did not, and orin has
   # no linux console on hdmi/dp
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      # the account password is a weak default committed to a public repo, so
+      # it stays usable at the physical console and nowhere else
+      PasswordAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+
+  # resolves ori0n.local, since a board on dhcp cannot report its own lease
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    publish = {
+      enable = true;
+      addresses = true;
+    };
+  };
 
   services.tailscale = {
     enable = true;

@@ -43,8 +43,37 @@ infection
 and the L4T out-of-tree modules build on the device, since the ISO's copies are
 cross-compiled and hash differently.
 
-Reboot and remove the boot medium. If UEFI does not pick the NVMe up on its own, press
-ESC during boot and select it in the Boot Manager.
+The `infection` in `$PATH` is baked into the image, so a card written before a fix to
+`installer/infection.sh` still runs the old script. Only `configuration.nix`,
+`disko-config.nix` and `modules/` are cloned fresh at install time. To pick up a newer
+script without rebuilding the ISO, run the clone instead:
+
+```
+sudo bash /root/.dotfiles/installer/infection.sh
+```
+
+Reboot and remove the boot medium, or leave it in and demote it in the UEFI boot order
+— `efibootmgr -o` persists in QSPI:
+
+```
+efibootmgr           # find the entry whose PARTUUID is the NVMe ESP
+sudo efibootmgr -o 0016,0017,0014,0001
+```
+
+## Access
+
+sshd listens on 963; `services.endlessh` holds 22 as a tarpit. Password auth is off, so
+the key in `configuration.nix` is the only way in over the network — the password is a
+committed default and works at the physical console only.
+
+The host is reachable as `ori0n` over Tailscale MagicDNS and as `ori0n.local` over mDNS.
+Client side that is:
+
+```
+Host ori0n ori0n.local
+  Port 963
+  User luisnquin
+```
 
 ## Notes
 

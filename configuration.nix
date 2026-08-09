@@ -13,6 +13,10 @@
     cudaCapabilities = ["8.7"];
   };
 
+  # nixos-rebuild passes these itself, so the box takes --flake while plain nix
+  # calls still fail
+  nix.settings.extra-experimental-features = ["nix-command" "flakes"];
+
   boot.loader = {
     timeout = 5;
     systemd-boot.enable = true;

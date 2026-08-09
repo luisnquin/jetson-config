@@ -160,6 +160,9 @@
     systemPackages = [
       pkgs.xclip
       pkgs.alacritty
+      # the uefi variable store lives in qspi and survives reinstalls, so stale
+      # boot entries accumulate and the boot order needs fixing from userspace
+      pkgs.efibootmgr
     ];
     shellAliases = {
       copy = "xclip -selection clipboard";

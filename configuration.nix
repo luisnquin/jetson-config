@@ -47,12 +47,23 @@
   # no linux console on hdmi/dp
   services.openssh = {
     enable = true;
+    # keeps the real daemon off the port every scanner tries first; endlessh
+    # holds 22 below
+    ports = [963];
     settings = {
       # the account password is a weak default committed to a public repo, so
       # it stays usable at the physical console and nowhere else
       PasswordAuthentication = false;
       PermitRootLogin = "no";
     };
+  };
+
+  # answers 22 with an endless banner, so scanners hang instead of finding the
+  # port closed and moving on
+  services.endlessh = {
+    enable = true;
+    port = 22;
+    openFirewall = true;
   };
 
   # resolves ori0n.local, since a board on dhcp cannot report its own lease

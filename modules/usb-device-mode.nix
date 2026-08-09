@@ -94,7 +94,9 @@ in {
       ];
 
       firewall.interfaces.${cfg.interface} = {
-        allowedTCPPorts = [22 53];
+        # follows sshd instead of hardcoding 22, so moving the port cannot
+        # silently close the rescue path over the type-c link
+        allowedTCPPorts = config.services.openssh.ports ++ [53];
         allowedUDPPorts = [53 67];
       };
     };

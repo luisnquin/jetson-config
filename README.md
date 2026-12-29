@@ -66,11 +66,11 @@ sshd listens on 963; `services.endlessh` holds 22 as a tarpit. Password auth is 
 the key in `configuration.nix` is the only way in over the network — the password is a
 committed default and works at the physical console only.
 
-The host is reachable as `ori0n` over Tailscale MagicDNS and as `ori0n.local` over mDNS.
+The host is reachable as `turing` over Tailscale MagicDNS and as `turing.local` over mDNS.
 Client side that is:
 
 ```
-Host ori0n ori0n.local
+Host turing turing.local
   Port 963
   User luisnquin
 ```

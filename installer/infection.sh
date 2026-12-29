@@ -24,8 +24,8 @@ infect() {
 	mkdir -p /mnt/tmp
 	export TMPDIR=/mnt/tmp
 
-	if ! nixos-install --flake .#ori0n; then
-		nixos-install --max-jobs 1 --flake .#ori0n
+	if ! nixos-install --flake .#turing; then
+		nixos-install --max-jobs 1 --flake .#turing
 	fi
 }
 

@@ -40,7 +40,7 @@
       ];
     };
 
-    nixosConfigurations.ori0n = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.turing = nixpkgs.lib.nixosSystem {
       modules = [
         black-terminal.nixosModules.default
         ./configuration.nix

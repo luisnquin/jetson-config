@@ -40,7 +40,7 @@
   jetson.usbDeviceMode.enable = true;
 
   networking = {
-    hostName = "ori0n";
+    hostName = "turing";
     networkmanager.enable = true;
   };
 

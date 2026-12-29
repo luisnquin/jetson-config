@@ -3,13 +3,15 @@
     ./hardware-configuration.nix
     ./disko-config.nix
     ./modules/usb-device-mode.nix
-    ./modules/nixpkgs-fixes.nix
   ];
 
-  nixpkgs.config = {
-    allowUnfree = true;
-    cudaSupport = true;
-    cudaCapabilities = ["8.7"];
+  nixpkgs = {
+    overlays = import ./overlays/nixpkgs.nix;
+    config = {
+      allowUnfree = true;
+      cudaSupport = true;
+      cudaCapabilities = ["8.7"];
+    };
   };
 
   nix.settings.extra-experimental-features = ["nix-command" "flakes"];
@@ -60,9 +62,9 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
     };
   };
 

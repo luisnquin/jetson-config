@@ -7,13 +7,13 @@
   imports = [
     (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
     ../modules/usb-device-mode.nix
-    ../modules/nixpkgs-fixes.nix
   ];
 
   nixpkgs = {
     buildPlatform.system = "x86_64-linux";
     hostPlatform.system = "aarch64-linux";
     config.allowUnfree = true;
+    overlays = import ../overlays/nixpkgs.nix;
   };
 
   hardware.nvidia-jetpack = {
@@ -47,9 +47,9 @@
   services.avahi = {
     enable = true;
     nssmdns4 = true;
-    publish = {
-      enable = true;
-      addresses = true;
+    settings.publish = {
+      disable-publishing = false;
+      publish-addresses = true;
     };
   };
 

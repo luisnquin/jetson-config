@@ -77,10 +77,9 @@ Host ori0n ori0n.local
 
 ## Notes
 
-`modules/nixpkgs-fixes.nix` patches four Python packages that nixpkgs-unstable
-currently ships broken. Without them the JetPack 7 UEFI firmware does not build. Each
-patch carries a comment stating the condition under which it can be dropped; check them
-when bumping the flake.
+`overlays/nixpkgs.nix` skips the test suites of two Python packages that
+nixpkgs-unstable cannot build for 3.12. Without that the JetPack 7 UEFI firmware does not
+build. The comments there say what each one is for; check them when bumping the flake.
 
 The firmware in QSPI and the kernel must share a major JetPack version. If a card does
 not boot, the firmware predates it:

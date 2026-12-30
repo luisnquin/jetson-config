@@ -96,68 +96,18 @@
     };
   };
 
-  environment.pathsToLink = ["/libexec"];
-
-  services.xserver = {
+  security.sudo = {
     enable = true;
-    desktopManager.xterm.enable = true;
-    displayManager.lightdm.enable = true;
+    wheelNeedsPassword = true;
 
-    windowManager.i3 = {
-      enable = true;
-      configFile = ./i3/config;
-      extraPackages = with pkgs; [
-        dmenu
-        i3status
-        i3lock
-        i3blocks
-      ];
-    };
-
-    xkb.layout = "latam";
-
-    serverFlagsSection = ''
-      Option "BlankTime" "0"
-      Option "StandbyTime" "0"
-      Option "SuspendTime" "0"
-      Option "OffTime" "0"
+    configFile = ''
+      Defaults 	insults
     '';
-  };
-
-  services.displayManager = {
-    autoLogin = {
-      enable = true;
-      user = "luisnquin";
-    };
-    defaultSession = "none+i3";
-  };
-
-  programs.i3lock.enable = true;
-
-  security = {
-    pam.services.i3lock.enable = true;
-    sudo = {
-      enable = true;
-      wheelNeedsPassword = true;
-
-      configFile = ''
-        Defaults 	insults
-      '';
-    };
   };
 
   services.getty.autologinUser = "luisnquin";
 
-  environment = {
-    systemPackages = [
-      pkgs.xclip
-      pkgs.alacritty
-      pkgs.efibootmgr
-    ];
-    shellAliases = {
-      copy = "xclip -selection clipboard";
-    };
-  };
+  environment.systemPackages = [pkgs.efibootmgr];
 
   services.fstrim.enable = true;
 

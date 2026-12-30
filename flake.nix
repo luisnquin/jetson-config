@@ -14,12 +14,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     black-terminal.url = "github:luisnquin/black-terminal";
+    identity = {
+      url = "github:luisnquin/luisnquin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     black-terminal,
     disko,
     home-manager,
+    identity,
     jetpack,
     nixpkgs,
     self,
@@ -41,6 +46,7 @@
     };
 
     nixosConfigurations.turing = nixpkgs.lib.nixosSystem {
+      specialArgs = {inherit identity;};
       modules = [
         black-terminal.nixosModules.default
         ./configuration.nix

@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  identity,
+  pkgs,
+  ...
+}: {
   imports = [
     ./hardware-configuration.nix
     ./disko-config.nix
@@ -14,7 +18,20 @@
     };
   };
 
-  nix.settings.extra-experimental-features = ["nix-command" "flakes"];
+  nix = {
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 30d";
+    };
+
+    settings = {
+      extra-experimental-features = ["nix-command" "flakes"];
+      # the vendor kernel and firmware take hours to rebuild on the board
+      keep-outputs = true;
+      min-free = 20000000000;
+    };
+  };
 
   boot.loader = {
     timeout = 5;
@@ -89,10 +106,7 @@
       # initialHashedPassword only applies at account creation, which left an
       # unknown hash unrecoverable without editing the kernel command line
       hashedPassword = "$6$vDbOlJcxVKfs.De7$4RFNFrzqAnrDZs.isCuEaU2Bs4aHuKi6V24N02omZgs7.EIGtntNyJTVK.OFrwFMdGVGPy15rtuC4Rr8wxtW9/";
-      openssh.authorizedKeys.keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIXW6vsDRgI/AiOdGnQOTyiz1uLFL0o66u0Ahcw9VWyd luis@quinones.pro"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMNOYm8dmSXKjgaBQDWCnSvcsGyiJILX3Vwejmkm150+"
-      ];
+      openssh.authorizedKeys.keys = identity.lib.ssh.authorizedKeys.turing;
     };
   };
 

@@ -77,9 +77,10 @@ Host turing turing.local
 
 ## Notes
 
-`overlays/nixpkgs.nix` skips the test suites of two Python packages that
-nixpkgs-unstable cannot build for 3.12. Without that the JetPack 7 UEFI firmware does not
-build. The commit that added it says what each one is for; check them when bumping the flake.
+`overlays/nixpkgs.nix` skips the test suites of Python packages that do not pass
+on 3.12 or need more memory than the board has. Without that the JetPack 7 UEFI firmware
+does not build. The commits that added them say what each one is for; check them when
+bumping the flake.
 
 The firmware in QSPI and the kernel must share a major JetPack version. If a card does
 not boot, the firmware predates it:

@@ -8,6 +8,8 @@
           prev.lib.optionalAttrs pythonPrev.isPy312 {
             joblib = pythonPrev.joblib.overridePythonAttrs {doCheck = false;};
             jaraco-text = pythonPrev.jaraco-text.overridePythonAttrs {doCheck = false;};
+            distutils = pythonPrev.distutils.overridePythonAttrs {doCheck = false;};
+            lz4 = pythonPrev.lz4.overridePythonAttrs {doCheck = false;};
           })
       ];
   })

@@ -125,6 +125,11 @@
 
   services.fstrim.enable = true;
 
+  # the gpu driver defaults to performance, which pins the max clock while idle
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="devfreq", KERNEL=="17000000.gpu", ATTR{governor}="simple_ondemand"
+  '';
+
   shared = {
     aliases.enable = true;
     zsh.enable = true;
